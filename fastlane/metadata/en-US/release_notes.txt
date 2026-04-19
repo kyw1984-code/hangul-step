@@ -1,0 +1,7 @@
+Welcome to Hangul Step! This is our launch release.
+
+• 30 lessons covering TOPIK Level 1 essentials
+• Spaced repetition keeps words in long-term memory
+• Pronunciation scoring with on-device speech recognition
+• Three politeness levels: casual, polite, formal
+• 7-day free trial for Premium

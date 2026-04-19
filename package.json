@@ -13,7 +13,16 @@
     "test:watch": "jest --watch",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "prepare": "husky || true"
+    "prepare": "husky || true",
+    "build:preview:android": "eas build --platform android --profile preview --local",
+    "build:preview:ios": "eas build --platform ios --profile preview --local",
+    "build:prod:android": "eas build --platform android --profile production --local",
+    "build:prod:ios": "eas build --platform ios --profile production --local",
+    "release:prepare:ios": "fastlane ios prepare_release",
+    "release:prepare:android": "fastlane android prepare_release",
+    "release:prepare:all": "fastlane prepare_all",
+    "release:testflight": "fastlane ios beta",
+    "release:screenshots": "fastlane snapshot"
   },
   "jest": {
     "preset": "ts-jest",

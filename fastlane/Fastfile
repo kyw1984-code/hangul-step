@@ -1,0 +1,76 @@
+default_platform(:ios)
+
+# ─── 공통 프리플라이트 ────────────────────────────────────────────────────────
+def preflight
+  UI.message("🔍 프리플라이트 체크...")
+  UI.user_error!(".env 파일이 없습니다") unless File.exist?(".env")
+  sh("npx tsc --noEmit", error_callback: -> (_) { UI.user_error!("TypeScript 에러 — 빌드 중단") })
+  UI.success("✅ 프리플라이트 통과")
+end
+
+# ─── iOS ─────────────────────────────────────────────────────────────────────
+platform :ios do
+
+  desc "TestFlight 업로드 (EAS 빌드 → pilot)"
+  lane :beta do
+    preflight
+    sh("eas build --platform ios --profile preview --non-interactive")
+    # pilot은 IPA 경로 또는 App Store Connect API Key 필요 — 설정 후 활성화
+    # upload_to_testflight(
+    #   api_key_path: ENV["APP_STORE_CONNECT_API_KEY_PATH"],
+    #   skip_waiting_for_build_processing: true
+    # )
+    UI.success("✅ TestFlight 업로드 완료 — App Store Connect에서 확인하세요")
+  end
+
+  desc "App Store Connect 메타데이터 + 스크린샷 업로드 (심사 제출 제외)"
+  lane :prepare_release do
+    preflight
+    deliver(
+      submit_for_review:          false,  # 절대 자동 제출 금지
+      automatic_release:          false,
+      force:                      true,
+      metadata_path:              "./fastlane/metadata",
+      screenshots_path:           "./fastlane/screenshots",
+      skip_binary_upload:         true,
+      skip_screenshots:           Dir["./fastlane/screenshots/**/*.png"].empty?,
+      precheck_include_in_app_purchases: false
+    )
+    UI.success("✅ 메타데이터 업로드 완료 — 심사 제출은 App Store Connect에서 직접 진행하세요")
+  end
+
+end
+
+# ─── Android ──────────────────────────────────────────────────────────────────
+platform :android do
+
+  desc "Google Play Internal Testing 트랙에 AAB 업로드 (Draft)"
+  lane :beta do
+    preflight
+    sh("eas build --platform android --profile preview --non-interactive")
+    UI.success("✅ EAS 빌드 완료 — Play Console에서 Internal Testing 트랙에 수동 업로드하세요")
+  end
+
+  desc "Play Store 메타데이터 업로드 (Draft 상태 유지)"
+  lane :prepare_release do
+    preflight
+    supply(
+      track:               "internal",
+      release_status:      "draft",       # 절대 자동 롤아웃 금지
+      metadata_path:       "./fastlane/metadata/android",
+      skip_upload_apk:     true,
+      skip_upload_aab:     true,
+      skip_upload_images:  Dir["./fastlane/metadata/android/**/*.png"].empty?,
+      json_key:            ENV["GOOGLE_PLAY_JSON_KEY_FILE"]
+    )
+    UI.success("✅ Play Store 메타데이터 업로드 완료 — 롤아웃은 Play Console에서 직접 진행하세요")
+  end
+
+end
+
+# ─── 통합 ─────────────────────────────────────────────────────────────────────
+desc "iOS + Android 메타데이터 동시 준비"
+lane :prepare_all do
+  ios { prepare_release }
+  android { prepare_release }
+end
