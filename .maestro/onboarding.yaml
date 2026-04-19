@@ -1,0 +1,27 @@
+appId: com.anonymous.hangulstep
+name: Onboarding flow
+tags:
+  - smoke
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Before we start"
+- tapOn: "Yes, I am 13 or older"
+
+- assertVisible: "Welcome to Hangul Step"
+- tapOn: "Continue"
+
+- assertVisible: "Pick your politeness level"
+- tapOn: "Polite"
+- tapOn: "Continue"
+
+- assertVisible: "Daily goal"
+- tapOn:
+    text: "15"
+- tapOn: "Continue"
+
+- assertVisible: "Daily reminder"
+- tapOn: "Not now"
+
+- assertVisible: "Hangul Step"
+- assertVisible: "All lessons"

@@ -1,0 +1,22 @@
+appId: com.anonymous.hangulstep
+name: Run through a review session
+tags:
+  - smoke
+---
+- launchApp
+- tapOn: "Review"
+- assertVisible: "card"
+- runFlow:
+    when:
+      visible: "Start review"
+    commands:
+      - tapOn: "Start review"
+      - repeat:
+          times: 3
+          commands:
+            - runFlow:
+                when:
+                  visible: "Show answer"
+                commands:
+                  - tapOn: "Show answer"
+                  - tapOn: "Good"

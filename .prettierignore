@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+ios/
+android/
+landing/node_modules/
+landing/.next/
+output/
+*.lock
+package-lock.json

@@ -1,0 +1,17 @@
+appId: com.anonymous.hangulstep
+name: View paywall and restore purchases
+tags:
+  - smoke
+---
+- launchApp
+- tapOn: "Profile"
+- tapOn: "Upgrade to Premium"
+- assertVisible: "Hangul Step Premium"
+- assertVisible: "All 100+ lessons unlocked"
+- tapOn: "Restore purchases"
+# Either restored or "No purchases" — both are valid outcomes
+- runFlow:
+    when:
+      visible: "No purchases found"
+    commands:
+      - assertVisible: "No purchases found to restore."

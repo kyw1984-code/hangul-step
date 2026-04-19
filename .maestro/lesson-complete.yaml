@@ -1,0 +1,12 @@
+appId: com.anonymous.hangulstep
+name: Open lesson and mark complete
+tags:
+  - smoke
+---
+- launchApp
+- tapOn: "Learn"
+- assertVisible: "Greetings & Thanks"
+- tapOn: "Greetings & Thanks"
+- assertVisible: "Words · 5"
+- tapOn: "Mark complete & add to review"
+- assertVisible: "Hangul Step"
