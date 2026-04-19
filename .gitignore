@@ -45,3 +45,7 @@ app-example
 
 # Generated TTS audio assets
 output/
+
+# fastlane secrets
+fastlane/api_key.json
+fastlane/google_play_key.json

@@ -12,7 +12,8 @@
       "supportsTablet": true,
       "infoPlist": {
         "NSMicrophoneUsageDescription": "Hangul Step uses your microphone to score your Korean pronunciation.",
-        "NSSpeechRecognitionUsageDescription": "Hangul Step uses on-device speech recognition to compare your pronunciation with the target word."
+        "NSSpeechRecognitionUsageDescription": "Hangul Step uses on-device speech recognition to compare your pronunciation with the target word.",
+        "ITSAppUsesNonExemptEncryption": false
       },
       "bundleIdentifier": "com.cykinter.hangulstep"
     },
@@ -73,6 +74,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "f106eb5c-05b6-495b-b526-0bc4458b1985"
+      }
+    },
+    "owner": "chriskim84"
   }
 }
