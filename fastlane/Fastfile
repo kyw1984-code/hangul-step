@@ -3,7 +3,7 @@ default_platform(:ios)
 # ─── 공통 프리플라이트 ────────────────────────────────────────────────────────
 def preflight
   UI.message("🔍 프리플라이트 체크...")
-  UI.user_error!(".env 파일이 없습니다") unless File.exist?(".env")
+  UI.user_error!(".env 파일이 없습니다") unless File.exist?("../.env") || File.exist?(".env")
   sh("npx tsc --noEmit", error_callback: -> (_) { UI.user_error!("TypeScript 에러 — 빌드 중단") })
   UI.success("✅ 프리플라이트 통과")
 end
@@ -27,14 +27,25 @@ platform :ios do
   lane :prepare_release do
     preflight
     deliver(
-      submit_for_review:          false,  # 절대 자동 제출 금지
-      automatic_release:          false,
-      force:                      true,
-      metadata_path:              "./fastlane/metadata",
-      screenshots_path:           "./fastlane/screenshots",
-      skip_binary_upload:         true,
-      skip_screenshots:           Dir["./fastlane/screenshots/**/*.png"].empty?,
-      precheck_include_in_app_purchases: false
+      submit_for_review:                    false,  # 절대 자동 제출 금지
+      automatic_release:                    false,
+      force:                                true,
+      metadata_path:                        "./fastlane/metadata",
+      screenshots_path:                     "./fastlane/screenshots",
+      skip_binary_upload:                   true,
+      skip_screenshots:                     false,
+      overwrite_screenshots:                true,
+      precheck_include_in_app_purchases:    false,
+      ignore_language_directory_validation: true,
+      app_review_information: {
+        first_name:     "Youngwook",
+        last_name:      "Kim",
+        phone_number:   "+82-10-0000-0000",
+        email_address:  "kyw1984@gmail.com",
+        demo_user:      nil,
+        demo_password:  nil,
+        notes:          "No account required. All features are accessible without login."
+      }
     )
     UI.success("✅ 메타데이터 업로드 완료 — 심사 제출은 App Store Connect에서 직접 진행하세요")
   end

@@ -18,11 +18,11 @@
     "build:preview:ios": "eas build --platform ios --profile preview --local",
     "build:prod:android": "eas build --platform android --profile production --local",
     "build:prod:ios": "eas build --platform ios --profile production --local",
-    "release:prepare:ios": "fastlane ios prepare_release",
-    "release:prepare:android": "fastlane android prepare_release",
-    "release:prepare:all": "fastlane prepare_all",
-    "release:testflight": "fastlane ios beta",
-    "release:screenshots": "fastlane snapshot"
+    "release:prepare:ios": "LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 fastlane ios prepare_release",
+    "release:prepare:android": "LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 fastlane android prepare_release",
+    "release:prepare:all": "LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 fastlane prepare_all",
+    "release:testflight": "LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 fastlane ios beta",
+    "release:screenshots": "LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 fastlane snapshot"
   },
   "jest": {
     "preset": "ts-jest",
@@ -54,6 +54,7 @@
     "expo-asset": "~12.0.12",
     "expo-audio": "~1.1.1",
     "expo-constants": "~18.0.13",
+    "expo-dev-client": "~6.0.20",
     "expo-file-system": "~19.0.21",
     "expo-font": "~14.0.11",
     "expo-haptics": "~15.0.8",
